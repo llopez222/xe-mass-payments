@@ -1,0 +1,13 @@
+recipient_name,recipient_type,recipient_reference,target_amount,target_currency,destination_country,account_holder_name,account_number_or_iban,bank_country,payment_method,swift_bic,routing_code_type,routing_code,purpose_of_payment,tax_id,recipient_email,notes
+Laura Fernández,individual,EMP-1,500.00,EUR,ES,Laura Fernández,ES9121000418450200051332,ES,sepa,CAIXESBBXXX,,,invoice,,,control row - sepa valid IBAN -> ok
+Maria Lopez,individual,CTR-1,700.00,USD,US,Maria Lopez,1234567890,US,ach,,aba,026009593,contractor_fee,,,control row - ach valid checksum -> ok
+Tom Baker,individual,EMP-2,600.00,EUR,ES,,12345,ES,sepa,,,,invoice,,,sepa with non-IBAN account -> error
+Emily Ross,individual,EMP-3,300.00,USD,US,,1234567890,US,swift,,,,invoice,,,swift with missing BIC -> error
+John Doe,individual,EMP-4,300.00,USD,US,,1234567890,US,swift,1234,,,invoice,,,swift with malformed BIC -> error
+Wei Zhang,individual,EMP-5,400.00,USD,US,,1234567890,US,ach,,sort_code,601613,invoice,,,ach with wrong routing_code_type -> error
+Carlos López,individual,EMP-6,400.00,USD,US,,1234567890,US,ach,,aba,,invoice,,,ach with missing routing_code -> error
+Ana Souza,individual,EMP-7,400.00,USD,US,,1234567890,US,ach,,aba,026009594,invoice,,,ach with invalid ABA checksum -> error
+Pierre Dupont,individual,EMP-8,400.00,GBP,GB,,GB29NWBK60161331926819,GB,local_bank,,swift_code,601613,invoice,,,local_bank with unrecognized routing_code_type -> error
+Beatriz Alves,individual,EMP-9,400.00,GBP,GB,,GB29NWBK60161331926819,GB,local_bank,,sort_code,60161,invoice,,,local_bank with sort_code wrong length -> error
+María García,individual,EMP-10,400.00,MXN,MX,,646180157048078779,MX,local_bank,,clabe,12345,invoice,,,local_bank with clabe wrong length -> error
+Global Traders Inc,business,SELLER-1,400.00,BRL,BR,,00123456789-2,BR,bitcoin,,,,invoice,,,unrecognized payment_method value -> error

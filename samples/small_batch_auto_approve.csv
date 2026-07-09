@@ -1,0 +1,4 @@
+name,amount,currency,account,swift,country,purpose,account_holder_name,payment_method,routing_code_type,routing_code
+Laura Fernández,450.00,EUR,ES9121000418450200051332,CAIXESBBXXX,ES,Consulting services,Laura Fernández,sepa,,
+Tom Baker,600.00,GBP,GB29NWBK60161331926819,NWBKGB2L,GB,Consulting services,Tom Baker,local_bank,sort_code,601613
+Emily Ross,300.00,USD,1234567890,BOFAUS3N,US,Consulting services,Emily Ross,ach,aba,026009593

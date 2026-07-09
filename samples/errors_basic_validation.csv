@@ -1,0 +1,14 @@
+recipient_name,recipient_type,recipient_reference,target_amount,target_currency,destination_country,account_holder_name,account_number_or_iban,bank_country,payment_method,swift_bic,routing_code_type,routing_code,purpose_of_payment,tax_id,recipient_email,notes
+Laura Fernández,individual,EMP-1,500.00,EUR,ES,Laura Fernández,ES9121000418450200051332,ES,sepa,CAIXESBBXXX,,,invoice,ES-TAX-1,laura@example.com,control row - should pass clean
+,individual,EMP-2,500.00,EUR,ES,,ES9121000418450200051332,ES,,,,,invoice,,,missing recipient name -> error
+Tom Baker,individual,EMP-3,,GBP,GB,,GB29NWBK60161331926819,GB,,,,,invoice,,,missing amount -> error
+Emily Ross,individual,EMP-4,300.00,,US,,1234567890,US,,,,,invoice,,,missing currency -> error
+John Doe,individual,EMP-5,300.00,USD,US,,,US,,,,,invoice,,,missing account -> error
+Wei Zhang,individual,EMP-6,abc,USD,US,,1234567890,US,,,,,invoice,,,non-numeric amount -> error
+Carlos López,individual,EMP-7,0,MXN,MX,,646180157048078779,MX,,,,,invoice,,,zero amount -> error
+Ana Souza,individual,EMP-8,-100,BRL,BR,,00123456789-0,BR,,,,,invoice,,,negative amount -> error
+Pierre Dupont,individual,EMP-9,800.00,EUR,FR,,FR76300060,FR,,,,,invoice,,,IBAN too short -> error (fixable)
+Beatriz Alves,individual,EMP-10,500.00,BRL,BR,,00123456789-1,BR,,,,,invoice,,,BRL under R$1000 minimum -> warn
+Acme Logistics Ltd,business,SUP-1,1200.00,EUR,ES,Someone Else Entirely,ES9121000418450200051333,ES,,,,,invoice,,,account holder mismatch -> warn
+Maria Lopez,individual,CTR-1,700.00,USD,US,,1234567890,US,,,,,invoice,,,first of duplicate pair -> ok
+Maria Lopez,individual,CTR-1,700.00,USD,US,,1234567890,US,,,,,invoice,,,second of duplicate pair -> error

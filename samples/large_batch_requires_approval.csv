@@ -1,0 +1,6 @@
+name,amount,currency,account,swift,country,purpose,account_holder_name,payment_method,routing_code_type,routing_code
+María García,12000.00,EUR,ES9121000418450200051332,CAIXESBBXXX,ES,Supplier payment,María García,sepa,,
+John Smith,9000.00,GBP,GB29NWBK60161331926819,NWBKGB2L,GB,Supplier payment,John Smith,local_bank,sort_code,601613
+Wei Zhang,15000.00,USD,111000025433,BOFAUS3N,US,Supplier payment,Wei Zhang,ach,aba,026009593
+Pierre Dupont,8000.00,EUR,FR7630006000011234567890189,SOGEFRPP,FR,Supplier payment,Pierre Dupont,sepa,,
+Carlos López,150000.00,MXN,646180157048078779,BCMRMXMM,MX,Supplier payment,Carlos López,local_bank,clabe,646180157048078779

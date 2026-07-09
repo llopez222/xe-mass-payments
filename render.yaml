@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: xe-mass-payments
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 22.11.0
+# No persistent disk on the free plan — the SQLite file lives in the container's ephemeral
+# filesystem and resets on every deploy/restart. That's an accepted limitation for a demo, not an
+# oversight: same "start from a clean, known state" behavior this prototype already has locally
+# every time server/data.sqlite* gets deleted during dev.
