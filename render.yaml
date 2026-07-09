@@ -6,8 +6,12 @@ services:
     buildCommand: npm install && npm run build
     startCommand: npm start
     envVars:
+      # node:sqlite needs Node 22.13.0+ (or 23.4.0+) to work without the removed
+      # --experimental-sqlite flag — 22.11.0 predates that and throws
+      # ERR_UNKNOWN_BUILTIN_MODULE, which is exactly what failed here. Pinned comfortably past
+      # that line rather than right at the boundary.
       - key: NODE_VERSION
-        value: 22.11.0
+        value: 24.4.1
 # No persistent disk on the free plan — the SQLite file lives in the container's ephemeral
 # filesystem and resets on every deploy/restart. That's an accepted limitation for a demo, not an
 # oversight: same "start from a clean, known state" behavior this prototype already has locally
